@@ -1,0 +1,146 @@
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@scope (.all_pages) {
+    h1 {
+        color: #a855f7;
+    }
+
+    p {
+        color: white;
+    }
+    #matrix {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: #080510;
+    }
+    
+    .username {
+        color: #a855f7;
+        cursor: pointer;
+        position: relative;
+        display: inline-block;
+        text-shadow: 0 0 15px #a855f7;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: clamp(35px, 6vw, 70px);
+        margin-top: clamp(20px, 5vh, 60px);
+
+    }
+
+    .real-name {
+        display: none;
+        color: #a855f7;
+        text-align: center;
+        cursor: pointer;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .username:hover .pseudo {
+        display: none;
+    }
+
+    .username:hover .real-name {
+        display: inline;
+    }
+
+    .pseudo_title {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    /*
+    =======================
+    ==== Glitch pseudo ====
+    =======================
+    */
+
+    .glitch {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .glitch::before,.glitch::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    /*====== GLITCH ENTRÉE SOURIS ======*/
+    .username:hover .glitch::before {
+        opacity: 1;
+        color: #d946ef;
+        animation: glitch-left 0.35s steps(2) both;
+    }
+
+    .username:hover .glitch::after {
+        opacity: 1;
+        color: #67e8f9;
+        animation: glitch-right 0.35s steps(2) both;
+    }
+
+    /*====== GLITCH SORTIE SOURIS ======*/
+    .username:not(:hover) .pseudo::before {
+        opacity: 1;
+        color: #d946ef;
+        animation: glitch-left 0.35s steps(2) both;
+    }
+
+    .username:not(:hover) .pseudo::after {
+        opacity: 1;
+        color: #67e8f9;
+        animation: glitch-right 0.35s steps(2) both;
+    }
+
+    @keyframes glitch-left {
+        0% {
+            clip-path: inset(0 0 80% 0);
+            transform: translateX(0);
+        }
+        30% {
+            clip-path: inset(20% 0 50% 0);
+            transform: translateX(-15px);
+        }
+        60% {
+            clip-path: inset(60% 0 15% 0);
+            transform: translateX(-30px);
+        }
+        100% {
+            clip-path: inset(40% 0 40% 0);
+            transform: translateX(-45px);
+            opacity: 0;
+        }
+    }
+
+    @keyframes glitch-right {
+        0% {
+            clip-path: inset(80% 0 0 0);
+            transform: translateX(0);
+        }
+        30% {
+            clip-path: inset(50% 0 20% 0);
+            transform: translateX(15px);
+        }
+        60% {
+            clip-path: inset(15% 0 60% 0);
+            transform: translateX(30px);
+        }
+        100% {
+            clip-path: inset(40% 0 40% 0);
+            transform: translateX(45px);
+            opacity: 0;
+        }
+    }
+}
