@@ -11,7 +11,7 @@
     }
 
     p {
-        color: white;
+        color: rgb(0, 255, 234);
     }
     #matrix {
         position: fixed;
@@ -30,9 +30,6 @@
         display: inline-block;
         text-shadow: 0 0 15px #a855f7;
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(35px, 6vw, 70px);
-        margin-top: clamp(20px, 5vh, 60px);
-
     }
 
     .real-name {
@@ -51,11 +48,52 @@
         display: inline;
     }
 
-    .pseudo_title {
+    .pseudos_titles {
         display: flex;
         justify-content: center;
         align-items: center;
         width: 100%;
+    }
+
+    /*
+    =======================
+    ==== Bloc text ========
+    =======================
+    */
+    
+    .text-block {
+        background: rgba(21, 14, 37, 0.6);
+        color: rgb(0, 255, 234);
+        text-shadow: 0 0 8px rgba(0, 255, 234);
+        width: 90%;
+        max-width: 900px;
+        box-sizing: border-box;
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #a855f7;
+        font-family: monospace;
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-x: auto;
+        overflow-wrap: break-word;
+        box-shadow: 0 0 10px rgba(168, 85, 247, 0.15);
+        margin: 20px auto;
+    }
+
+    .text-block pre {
+        margin: 0;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+    }
+
+    /*
+    =======================
+    ==== Glitch texte =====
+    =======================
+    */
+
+    .glitch-text {
+        display: inline-block;
     }
 
     /*
@@ -142,5 +180,16 @@
             transform: translateX(45px);
             opacity: 0;
         }
+    }
+}
+
+@scope (.home_page) {
+    .presentation {
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    #username_title{
+        font-size: clamp(35px, 6vw, 70px);
+        margin-top: clamp(20px, 5vh, 60px);
     }
 }

@@ -6,15 +6,22 @@
     <link rel="stylesheet" href="css/style.css">
     <title>Home</title>
 </head>
-<body>
+<body class="home_page">
     <canvas id="matrix"></canvas>
-    <header class="pseudo_title">
-        <div class="username">
-            <span class="pseudo glitch" data-text="Purple_key000">Purple_key000</span>
+    <header class="pseudos_titles">
+        <div class="username" id="username_title">
+            <span class="pseudo glitch glitch-text" data-text="Purple_key000">Purple_key000</span>
             <span class="real-name glitch" data-text="G.GILBERT">G.GILBERT</span>
         </div>
     </header>
     
-    <script src="js\matrix.js"></script>
+    <div class="text-block">
+        <pre class="presentation glitch-text">Bienvenue sur mon site !
+
+Vous y découvrirais la présentation de mes compétences à travers les projets que j'ai réalisé.</pre>
+    </div>
+
+    <script src="js\matrix.js" defer></script>
+    <script src="js/glitch-text.js" defer></script>
 </body>
 </html>
